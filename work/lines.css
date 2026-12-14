@@ -1,0 +1,32 @@
+#menu #choices{grid-template-columns:repeat(var(--cards),minmax(0,1fr));width:min(94vw,calc(var(--cards)*22em));gap:1.16em}
+#menu #choices.countries{width:min(95vw,110em)}
+#choices .service{border-top:.51em solid var(--accent,#fff);padding:.38em .5em .92em}
+#choices .service[hidden]{display:none}
+#choices .nation i{background:var(--accent);width:.79em;height:.79em}
+#choices.countries .service{border:none;padding:.46em .46em .73em}
+#choices.countries .preview{height:6.14em}
+#choices.countries .nation{font-size:1.26em}
+#menu:has(#fact:not([hidden])) #funButton{display:none}
+#choices.countries .nation{justify-content:center;gap:.44em}
+#choices .service:not([id^=dest]) .preview{height:9.33em}
+#choices strong{font-size:1.18em}
+#menu #countryTitle{top:3.1vh;left:50%;transform:translateX(-50%);background:#fff;font-size:max(15px,1.6em);font-weight:850;gap:.6em;border-radius:2em;padding:.6em 1.13em .6em .67em;box-shadow:0 .2em .75em #102a5345}
+#countryTitle svg{width:1.12em;height:1.12em;transform:rotate(180deg)}
+#menu #ticket{border-top:.46em solid var(--accent)}
+#ticketTrain{width:9em;height:4.7em;object-fit:cover;border-radius:.72em}
+#ticket #route{min-width:0}
+@media(max-aspect-ratio:1/1){
+ #menu #choices.countries{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:min(1.32vw,1.24vh);gap:1.11em;width:92vw}
+ #choices.countries .service{flex-direction:column;gap:.52em}
+ #choices.countries .service:after{display:none}
+ #choices.countries .preview{width:100%;height:8.25em}
+ #choices.countries .nation{font-size:1.52em}
+ #menu #choices:not(.countries){width:min(91vw,48em)}
+ #choices .service:not([id^=dest]) .preview{height:6.34em}
+ #choices .service:not([id^=dest]){border-left:.72em solid var(--accent);border-top:none}
+ #choices strong{font-size:1.49em}
+ #ticketTrain{display:none}
+ #menu #countryTitle{top:10vh}
+}
+@media(max-width:670px){#menu #countryTitle{top:12vh}#ticketTrain{display:none}}
+@media(max-aspect-ratio:4/5){#status{font-size:2.22rem}#line{width:10rem}}

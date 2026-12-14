@@ -1,0 +1,11 @@
+#menu #funButton{
+ top:3.1vh;left:50%;transform:translateX(-50%);display:flex;align-items:center;
+ gap:.42em;color:white;background:linear-gradient(155deg,#9444d6,#5226a7);
+ border:.13em solid white;border-radius:2em;padding:.22em 1.05em .24em .55em;
+ font-size:clamp(16px,2.1vmin,26px);font-weight:850;box-shadow:0 .2em 0 #382074,0 .42em .86em #19395650
+}
+#menu #funButton svg{height:2em;width:2.5em}
+#menu #funButton:active{transform:translate(-50%,.17em)}
+#menu #funButton[hidden],#menu #navpad[hidden]{display:none}
+@media(max-width:670px){#menu #funButton{top:12vh;font-size:14px}}
+@media(max-height:500px) and (orientation:landscape){#menu #funButton{top:3.1vh;font-size:13px}}

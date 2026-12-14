@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "flag-icons": "^7.3.2",
+    "i18n-iso-countries": "^7.14.0",
+    "shapefile": "^0.6.6",
+    "sharp": "^0.34.3",
+    "topojson-client": "^3.1.0"
+  }
+}
