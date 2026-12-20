@@ -12,13 +12,15 @@ const routePaths=[
  [[-107.881,37.268],[-107.862,37.358],[-107.807,37.46],[-107.803,37.49],[-107.79,37.539],[-107.692,37.64],[-107.67,37.738],[-107.665,37.81]],
  null,null,null, // Fun Rides have their own park illustration.
  [[145.356,-37.909],[145.367,-37.917],[145.383,-37.922],[145.398,-37.92],[145.428,-37.932],[145.44,-37.933]],
- [[36.925,-1.364],[37.06,-1.47],[37.49,-1.83],[37.98,-2.69],[38.3,-3.02],[38.55,-3.39],[38.99,-3.73],[39.34,-3.91],[39.59,-4.02]]
+ [[36.925,-1.364],[37.06,-1.47],[37.49,-1.83],[37.98,-2.69],[38.3,-3.02],[38.55,-3.39],[38.99,-3.73],[39.34,-3.91],[39.59,-4.02]],
+ [[2.355,48.88],[2.55,49.05],[2.74,49.6],[2.81,50.09],[2.99,50.63],[2.58,50.74],[1.81,50.92],[1.12,51.097],[.872,51.14],[.324,51.44],[.15,51.515],[-.127,51.53]],
+ [[6.919,45.931],[6.91,45.926],[6.897,45.918],[6.877,45.919]]
 ];
 const geoCanvas=$('earth'),mp=geoCanvas.getContext('2d',{alpha:false}),relief=new Image();
 const nations={},worldFocus={x:0,y:-4,z:1};
 let paused=false;
 let W,H,dpr,mx,my,ppm,sy,active=-1,selected='',geoState={...worldFocus},flight=null,refresh=true,labelsAt=[],hover='';
-const routeColors=['#087951','#db2451','#9d3e87','#118251','#963eac','#125adc','#e79800','#008c94','#ad4920','#078365','#7838b9','#d32c50','#12764b','#de4c12'];
+const routeColors=['#087951','#db2451','#9d3e87','#118251','#963eac','#125adc','#e79800','#008c94','#ad4920','#078365','#7838b9','#d32c50','#12764b','#de4c12','#1545a0','#b43123'];
 for(let [code,[name,flag,polygons]] of Object.entries(geoData)){
  const path=new Path2D();let area=0,center;
  for(let rings of polygons)for(let pts of rings){
@@ -39,9 +41,9 @@ for(let [code,[name,flag,polygons]] of Object.entries(geoData)){
 }
 const nationIds=[0,1,2,3,7,8,12,13];
 let shelfCountry='';
-const routeCards=['sv','fr','jp','it','er','metro','fly','mono','steam','choo','ghost','dragon','billy','madaraka'];
-const localDiagram=i=>i>=5&&i<=7||i===12;
-const pointIds=i=>({5:[0,2,3,4,5,6],6:[0,4],7:[0,2,3,4]})[i]||[0,routes[i].via,routePaths[i].length-1];
+const routeCards=['sv','fr','jp','it','er','metro','fly','mono','steam','choo','ghost','dragon','billy','madaraka','eurostar','montenvers'];
+const localDiagram=i=>i>=5&&i<=7||i===12||i===15;
+const pointIds=i=>({5:[0,2,3,4,5,6],6:[0,4],7:[0,2,3,4],14:[0,11],15:[0,3]})[i]||[0,routes[i].via,routePaths[i].length-1];
 const atlasLabels=Object.values(nations).sort((a,b)=>b.area-a.area);
 const positions={CA:[-108,-57],US:[-101,-38],BR:[-52,10],RU:[96,-61],AU:[134,25],CN:[103,-36],IN:[79,-22],NO:[8,-61],SE:[15,-61],FR:[2,-46.3],DK:[9.3,-56.1],FI:[26,-64],IT:[12,-43],GB:[-2.7,-53.8],ES:[-4,-40],DE:[10,-51],NL:[5.6,-52],JP:[138,-36],MX:[-102,-23],ID:[115,2],NZ:[171,43],CL:[-71,34],EG:[29,-26],ZA:[24,30],AR:[-65,38],GL:[-42,-73],MG:[46,20]};
 const wideLabels=[['NORTH AMERICA',-106,-46],['SOUTH AMERICA',-59,12],['ASIA',91,-46],['AFRICA',18,-6],['OCEANIA',138,25],['EUROPE',36,-50],['Pacific Ocean',-139,5],['Atlantic Ocean',-33,-23],['Indian Ocean',77,20]];
@@ -83,7 +85,7 @@ function centerOn(state){
 }
 function fitTrip(i){
  if(routes[i].code==='FUN'){flight=null;refresh=true;return}
- let points=routePaths[i],xx=points.map(a=>a[0]),yy=points.map(a=>-a[1]);
+ let points=shelfCountry==='FR'&&active<0?[1,14,15].flatMap(k=>routePaths[k]):routePaths[i],xx=points.map(a=>a[0]),yy=points.map(a=>-a[1]);
  let x=(min(...xx)+max(...xx))/2,y=(min(...yy)+max(...yy))/2;
  let avail=H-($('ticket').offsetHeight||88)-min(H*.14,94);
  let z=clamp(min(W*.62/(max(...xx)-min(...xx)),avail*.64*cos(y*PI/180)/(max(...yy)-min(...yy)))/max(W/360,H*.79/180),4,99);
@@ -233,7 +235,8 @@ function routeLine(i){
  mp.font='bold '+s+'px Segoe UI';mp.textAlign='center';mp.textBaseline='middle';
  let name=routes[i].stations[j],w=mp.measureText(name).width+s*1.52;
  let X=clamp(x,10+w/2,W-10-w/2),Y=y+((j===0)!==(i===8)?-1:1)*s*2.15;
- if(j===1&&i===13){X=x-w*.8;Y=y+s*.81}
+ if(i===14){Y=y+(j?-1:1)*s*1.72}
+ else if(j===1&&i===13){X=x-w*.8;Y=y+s*.81}
  else if(j===1&&i===4){X=clamp(x+w*.58,w/2+7,W-w/2-7);Y=y-s*2.35}
  else if(j===1){X=clamp(x+(i?1:-1)*(w/2+s*1.1),w/2+4,W-w/2-4);Y=y+(i===2?-s*2.35:i?s*1.78:0)}
  mp.shadowColor='#18253e66';mp.shadowBlur=10;mp.shadowOffsetY=3;
@@ -247,7 +250,12 @@ function positionMarker(){
  const f=clamp((pos-stops[j])/(stops[j+1]-stops[j]));
  const leg=points.slice(ids[j],ids[j+1]+1);
  const lengths=leg.slice(1).map(([x,y],j)=>hypot((x-leg[j][0])*cos(y*PI/180),y-leg[j][1]));
- let m=f*lengths.reduce((sum,a)=>sum+a,0),i=0;
+ const sum=n=>lengths.slice(0,n).reduce((a,b)=>a+b,0);
+ let m=f*sum(),i=0;
+ if(route===14){
+  const [a,b]=channel;
+  m=pos<a?sum(6)*pos/a:pos<b?mix(sum(6),sum(7),(pos-a)/(b-a)):mix(sum(7),sum(),(pos-b)/(stops[1]-b))
+ }
  while(i<lengths.length-1&&lengths[i]<m){m-=lengths[i++]}
  let t=clamp(m/lengths[i]);
  let [x,y]=geoXY(mix(leg[i][0],leg[i+1][0],t),-mix(leg[i][1],leg[i+1][1],t));
@@ -335,7 +343,7 @@ function paintMap(ms){
  }else{
  if(active>=0&&geoState.z>3.5){
  if(!localDiagram(active))routeLine(active);
- const nearby=active===13?[['Tsavo',38.36,-2.63],['Malindi',40.12,-3.22],['Nakuru',36.08,-.3]]:active===2?[['Kyoto',135.76,35.01],['Yokohama',139.64,35.44],['Hamamatsu',137.74,34.71],['Mt Fuji',138.73,35.36],['Kobe',135.19,34.69]]:active===3?[['Verona',10.99,45.43],['Bologna',11.34,44.49],['Venice',12.33,45.44],['Pisa',10.4,43.72],['Siena',11.33,43.32],['Naples',14.27,40.86]]:active===1?[['Rennes',-1.68,48.11],['Angers',-.55,47.47],['Tours',.69,47.39],['Chartres',1.49,48.44],['Caen',-.37,49.18],['Orléans',1.91,47.9],['Bordeaux',-.58,44.84],['Rouen',1.1,49.44],['Lyon',4.84,45.76]]:[['Örebro',15.21,59.27],['Uppsala',17.64,59.86],['Oslo',10.75,59.91],['Västerås',16.54,59.61],['Jönköping',14.16,57.78],['Linköping',15.62,58.41],['Karlstad',13.5,59.38],['Kalmar',16.36,56.67],['Malmö',13,55.6],['Borlänge',15.43,60.48]];
+ const nearby=active===14?[['Lille',3.08,50.63],['Calais',1.85,50.96],['Kent',.48,51.22],['Amiens',2.3,49.89]]:active===13?[['Tsavo',38.36,-2.63],['Malindi',40.12,-3.22],['Nakuru',36.08,-.3]]:active===2?[['Kyoto',135.76,35.01],['Yokohama',139.64,35.44],['Hamamatsu',137.74,34.71],['Mt Fuji',138.73,35.36],['Kobe',135.19,34.69]]:active===3?[['Verona',10.99,45.43],['Bologna',11.34,44.49],['Venice',12.33,45.44],['Pisa',10.4,43.72],['Siena',11.33,43.32],['Naples',14.27,40.86]]:active===1?[['Rennes',-1.68,48.11],['Angers',-.55,47.47],['Tours',.69,47.39],['Chartres',1.49,48.44],['Caen',-.37,49.18],['Orléans',1.91,47.9],['Bordeaux',-.58,44.84],['Rouen',1.1,49.44],['Lyon',4.84,45.76]]:[['Örebro',15.21,59.27],['Uppsala',17.64,59.86],['Oslo',10.75,59.91],['Västerås',16.54,59.61],['Jönköping',14.16,57.78],['Linköping',15.62,58.41],['Karlstad',13.5,59.38],['Kalmar',16.36,56.67],['Malmö',13,55.6],['Borlänge',15.43,60.48]];
  for(let [name,x,y] of nearby){let [X,Y]=geoXY(x,-y);stamp(name,X,Y-11)}
  }
  for(let c of atlasLabels){

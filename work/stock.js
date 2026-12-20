@@ -26,6 +26,7 @@ function readBody(name){
 }
 let consist=[],boardingPoints=[];
 function rollingStock(){
+ if(route>=14)return frenchStock();
  if(route>=12)return wildStock();
  if(route>=9)return funStock();
  const r=routes[route];
@@ -60,6 +61,7 @@ function rollingStock(){
 // Solve a rigid car chord between successive virtual coupling points.
 // This keeps the bellows joined while each body rotates through bends.
 function runConsist(front,opposite=false,display=false){
+ if(route===15)return runMountain(front,display);
  if(route>=9&&route<=11)return runFun(front,display);
  const dir=opposite?-1:1,trackZ=x=>display?0:bend(x)-(opposite?5.25:0);
  let x=front,z=trackZ(x);
@@ -110,7 +112,8 @@ function noseLamps(){
   const x=-.13*cos(pitch)-1.09*sin(pitch),y=funHeight(pos)+1.09*cos(pitch)-.13*sin(pitch);
   return [-.98,.98].map(z=>[pos+x*cos(a)-z*sin(a),y,bend(pos)+x*sin(a)+z*cos(a)])
  }
- const points=route===12?[[-.87,3.18,0]]:route===13?[[-.135,1.45,1.04]]:route===5?[[-.19,1.44,1.04]]:route===6?[[-.26,1.24,.82]]:route===7?[[-.1,1.24,.82]]:route===8?[[-.86,3.59,0]]:route===2?[[-1.924,1.91,1.114]]:route===3?[[-1.832,2.31,.925],[-2.586,2.77,0]]:route===4?[[-.728,1.72,1.042]]:route?[[-1.16,1.94,.459]]:[[-.66,1.91,.854],[-1.535,2.718,.317]];
+ if(route===15)return [[pos+.09,funHeight(pos)+2.98,bend(pos)]];
+ const points=route===14?[[-1.81,1.43,.963]]:route===12?[[-.87,3.18,0]]:route===13?[[-.135,1.45,1.04]]:route===5?[[-.19,1.44,1.04]]:route===6?[[-.26,1.24,.82]]:route===7?[[-.1,1.24,.82]]:route===8?[[-.86,3.59,0]]:route===2?[[-1.924,1.91,1.114]]:route===3?[[-1.832,2.31,.925],[-2.586,2.77,0]]:route===4?[[-.728,1.72,1.042]]:route?[[-1.16,1.94,.459]]:[[-.66,1.91,.854],[-1.535,2.718,.317]];
  const theta=slope(pos-consist[0].length/2);
  return points.flatMap(([x,y,w])=>[-1,1].map(s=>[pos+x*cos(theta)-s*w*sin(theta),y,bend(pos)+x*sin(theta)+s*w*cos(theta)]))
 }

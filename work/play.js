@@ -22,6 +22,8 @@ function chime(notes){notes.forEach((v,i)=>tone(v,.62,.27,i*.16))}
 let blast=-2;
 function honk(){
  blast=time;answerHorn();
+ if(route===14){for(let f of [311,415])tone(f,.92,.19,0,'triangle',f*.966);return}
+ if(route===15){chime([987,784,659]);tone(711,.74,.12,.02,'sine',767);return}
  if(route===12){for(let f of [440,554,659])tone(f,1.25,.17,0,'triangle',f*1.04);return}
  if(route===13){for(let f of [277,349,415])tone(f,1.12,.21,0,'triangle',f*.985);return}
  if(route>=9){
@@ -245,7 +247,7 @@ function drawPeople(){
   let x=station-boardingPoints[lane]+t*t*(leaving?(waitBack?-1.44:-3.19):waitBack?2.71:1.49);
   let z=1.25+t*(leaving?(waitBack?3.81:4.53):waitBack?3.9:2.28);
   if(approaching&&abs(x-pos)>76)continue;
-  const id=([0,2,6,3,7,0,5,4,2,0,6,3,4,2][route]+lane*2+(second?1:0)+2*(leaving?stop-1:stop))%people.length;
+  const id=([0,2,6,3,7,0,5,4,2,0,6,3,4,2,6,0][route]+lane*2+(second?1:0)+2*(leaving?stop-1:stop))%people.length;
   const waitAngle=(waitBack?2.45:2.68)+.22*sin(i*8);
   const angle=leaving?PI+.65*t:mix(waitAngle,-.46,clamp(p*4));
   drawTraveller(id,x,z,angle,p,p===0)
@@ -253,6 +255,7 @@ function drawPeople(){
 }
 function inCab(){return phase==='travel'?(view===1||enclosedAt(pos)):parkedCab&&!['bus','done'].includes(phase)}
 function placeCamera(dt){
+ if(route===15)return mountainCamera();
  if(route>=9&&route<=11)return funCamera();
  let aspect=innerWidth/innerHeight,narrow=aspect<.76;
  const a=slope(pos),cx=cos(a),sz=sin(a),z=bend(pos);
@@ -269,6 +272,13 @@ function placeCamera(dt){
  }else if(inCab()){ 
  let shake=.000107*speed,look=route===2?clamp((pos-315)/235)*clamp((895-pos)/168):0;
  eye=local(.27,3.21+shake*sin(pos*.56),.04*sin(pos*.16));let city=route===3?clamp((pos-stops[stop]+303)/87)*clamp((stops[stop]-pos-69)/47):0;aim=local(32,.75+look*2.85+city*2.62,look*4.8-city*4.92);fov=narrow?78:60;
+ if(route===14&&!gentleMotion){
+  for(const [x,side,rise] of [[240,-1,9],[5700,1,7],[5360,1,0]]){
+   const f=clamp((x-pos)/34)*clamp((pos-x+185)/76);
+   aim[1]+=f*rise;
+   aim[2]+=f*side*9.38
+  }
+ }
  if(route===7){eye=local(.26,2.95,0);aim=local(32,-2.36,0)}
  if(route===12){
   // Stay ahead of the cab wall, aligned with the engine's chord through tight bends.
@@ -386,7 +396,7 @@ function thumbnails(){
  gl.canvas.width=420;gl.canvas.height=214;
  try{
  for(let i=0;i<routes.length;i++){
- route=i;clean();if(!i||i===13)labels();rollingStock();
+ route=i;clean();if(!i||i>=13)labels();rollingStock();
  if(i>=12)camera([i===12?7.2:9.6,3.54,8.52],[-5.23,2.1,0],28);
  else if(i>=9)camera([5.9,3.2,6.1],[-3.4,i===10?2.17:1.88,0],i===10?34:31);else camera([9.64,3.23,8.38],[i===2?-6.5:-5.54,i===4?2.22:1.98,0],i===4?30:26);
  runConsist(0,false,true);let strip=mesh(()=>{if(i===7){for(const z of [-5.25,0])box('a8b5bd',-10,-.62,z,21,.98,1.2);box('37bdd1',-10,-7,0,110,.4,110);return}track(false,i>=8);box('7b9759',-13,-1,0,100,.8,100);for(let n=0;n<11;n++){if(i===2){if(n%2===0)sakura(-n*4,-11,6.104)}else if(i===3){cypress(-n*4,-11,8+rand()*3);if(n===6)tuscan(-8,-18)}else woodland(-n*4,-11,5+rand()*5,swedish())}});draw(strip);draw(strip,-20);

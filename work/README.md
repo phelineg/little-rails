@@ -54,6 +54,8 @@ If the browser interrupts 3D graphics, the game pauses and rebuilds the scene wh
 
 - Sweden · X 2000 · Stockholm → Skövde → Göteborg
 - France · TGV · Paris → Le Mans → Nantes
+- France · [Eurostar](https://www.eurostar.com/uk-en/train/paris-to-london) · Paris Gare du Nord → London St Pancras. Look for the Eiffel Tower and a red London bus on either side of the Channel Tunnel.
+- France · [Montenvers](https://shop.montblancnaturalresort.com/fr/) · Montenvers – Mer de Glace → Chamonix. Watch the altitude drop and switch to the outside camera on the viaduct for a view of the valley.
 - Japan · N700S Shinkansen · Tokyo → Nagoya → Shin-Osaka. Watch for Mount Fuji on the right, cherry trees, rice fields and pagodas.
 - Italy · Frecciarossa 1000 · Milan → Florence → Rome. Look out for vineyards, Tuscan farmhouses, the cathedral dome and the Colosseum.
 - Sweden · Mälartåg ER1 · Stockholm → Nyköping → Kolmården. After unloading, watch the short bus trip to the zoo.
@@ -98,6 +100,7 @@ python src/pack.py
 - landscape.js draws the foliage atlas and builds the trackside grasses and flowers. The trees sway unless reduced motion is enabled.
 - finishings.py adds train-specific details to the Blender fleet. The models are simplified for play on a tablet. The train viewer lets you rotate and zoom in on them.
 - wild.js builds Puffing Billy and the Madaraka Express, their stations, route scenery, and moving parts in the browser. The Australian and Kenyan trips are playful interpretations with shortened distances and imagined wildlife encounters.
+- france.js builds the Eurostar and Montenvers trains, stations and scenery. Both trips are shortened for play. The mountain train, track and cameras follow the same downhill profile.
 - fun.js builds the three park trains and the scenery in WebGL, including the coaster track and camera motion. fun.css styles the park button.
 - pa.js selects and plays the announcement. voices.js includes the captions and MP3 clips. The optional make_voices.py script sends the listed phrases to Google Translate for speech synthesis and requires an internet connection. Normal play and rebuilding the HTML use the included clips.
 - scenic.js and zoo.js contain the regional scenery, arrivals and animated bus ride. fleet.py and cityfleet.py build the additional trains with the Blender helpers in trains.py.

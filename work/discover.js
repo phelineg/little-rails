@@ -13,14 +13,16 @@ const places=[
  [[155,'boo','👻'],[350,'pumpkin','🎃'],[690,'boo','👻'],[890,'pumpkin','🎃']],
  [[212,'balloons','🎈'],[474,'wheel','🎡'],[742,'balloons','🎈'],[1010,'wheel','🎡']],
  [[179,'koala','🐨'],[613,'roo','🦘'],[1070,'koala','🐨'],[1430,'roo','🦘']],
- [[430,'giraffe','🦒'],[966,'elephant','🐘'],[1620,'giraffe','🦒'],[2370,'elephant','🐘'],[3040,'dhow','⛵']]
+ [[430,'giraffe','🦒'],[966,'elephant','🐘'],[1620,'giraffe','🦒'],[2370,'elephant','🐘'],[3040,'dhow','⛵']],
+ [[240,'paris','🗼'],[947,'mill','💨'],[4290,'mill','💨'],[5360,'bus','🚌'],[5700,'london','🕰️']],
+ [[185,'lift','🚠'],[304,'ibex','🐐'],[653,'lift','🚠'],[988,'ibex','🐐']]
 ];
 let found=new Set(),highlight='',props={};
 function resetDiscoveries(){found.clear();highlight='';$('spot').hidden=true}
 function reserveLookout(x){return places[route].some(([u,type])=>abs(u-x)<(type==='arena'?65:42)&&!['boats','fuji','castle','sakura'].includes(type))}
 function currentSpot(){
  if(phase!=='travel')return null;
- const ahead=route===5||route===7||route===9||route===10||route===12?85:clamp(speed*1.12,150,240);
+ const ahead=route===5||route===7||route===9||route===10||route===12||route===15?85:clamp(speed*1.12,150,240);
  return places[route].find(p=>p[0]>=pos-max(12,speed*.3)&&p[0]<pos+ahead)
 }
 function spotPanel(){

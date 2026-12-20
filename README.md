@@ -2,7 +2,7 @@
 
 [Play Little Rails](https://phelineg.github.io/little-rails/) · [Driving guide and credits](work/README.md)
 
-Drive 14 routes across eight countries and three imaginary park rides. Open the doors, welcome passengers, make announcements and look for animals along the tracks. The train stops automatically at each station.
+Choose from 16 routes, including three imaginary park rides. In France, try the TGV to Nantes, the Eurostar to London or the red mountain train down to Chamonix. Open the doors, welcome passengers, make announcements and look for animals along the tracks. The train stops automatically at each station.
 
 On iPad, open the game in Safari, tap **Share**, then **Add to Home Screen**. Leave **Open as Web App** enabled if offered.
 

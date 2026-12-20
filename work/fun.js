@@ -213,6 +213,7 @@ function funBend(x){
  return 0
 }
 function funHeight(x){
+ if(route===15)return alpineHeight(x);
  if(route!==11)return 0;
  for(const [a,b,h] of [[45,334,38],[334,565,18],[565,857,44],[857,1027,15],[1027,1185,9]]){
   if(x>a&&x<b)return h*sin(PI*(x-a)/(b-a))**2

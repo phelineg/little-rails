@@ -72,6 +72,7 @@ uniform highp sampler2DShadow depth;
 uniform sampler2D labels;
 uniform vec3 eye,haze,front,skyState;
 uniform float stationX,underground;
+uniform vec2 channelEnds;
 uniform vec2 heading;
 uniform float occupancy;
 uniform float oldTunnel,lamps,wet,storm,flash,clockTime,tailEnd,fogScale;
@@ -218,8 +219,13 @@ void main(){
  }
  if(underground>.5&&P.y<6.&&P.y>-.6)c+=col*vec3(.088,.115,.138);
  float shade=oldTunnel*(smoothstep(1419.,1440.,P.x)-smoothstep(1660.,1682.,P.x));
+ if(channelEnds.x>0.){
+   shade=smoothstep(channelEnds.x,channelEnds.x+22.,P.x)*(1.-smoothstep(channelEnds.y-22.,channelEnds.y,P.x));
+   if(C.r>.93&&C.g>.8&&C.b>.6&&P.y>2.)shade*=.09;
+   c+=shade*vec3(.16,.237,.34)*(.35+.65*abs(cos(P.x*.15708)));
+ }
  float head=dot(P.xz-front.xz,heading);
- c*=1.-shade*(.845-lamps*.65*(1.-smoothstep(12.,83.,head)));
+ c*=1.-shade*((channelEnds.x>0.?.73:.845)-lamps*.65*(1.-smoothstep(12.,83.,head)));
  if(T.x> -2.5&&C.r>.995&&C.g>.91&&C.b<.61)c+=vec3(.44,.41,.38);
  if(T.x> -2.5&&C.g>.99&&C.r<.16)c+=vec3(.12,.79,.23);
  c=mix(c,haze,1.-exp(-pow(d*fogScale*(T.x< -1.2&&T.x> -1.45?.00195:.0049)*(1.+wet*.88),2.45)));
@@ -350,7 +356,7 @@ function render(center,front,dir,lamps,weather,fog=1){
  u3('eye',eye);u3('X',X);u3('Y',Y);u3('Z',Z);u2('lens',fx,fy);
  lightingUniforms();u3('haze',hazeColor(weather));u3('front',front);
  gl.uniform1f(loc('stationX'),stops.reduce((a,b)=>abs(b-pos)<abs(a-pos)?b:a));
- gl.uniform1f(loc('underground'),route===5&&pos>150?1:0);u2('heading',cos(dir),sin(dir));
+ gl.uniform1f(loc('underground'),route===5&&pos>150?1:0);u2('heading',cos(dir),sin(dir));u2('channelEnds',...(route===14?channel:[0,0]));
  gl.uniform1f(loc('oldTunnel'),route<5?1:0);gl.uniform1f(loc('fogScale'),weather===5?fog*2.85:fog);gl.uniform1f(loc('lamps'),+lamps);gl.uniform1f(loc('wet'),[0,1,.21,1,0,0][weather]);
  gl.uniform1f(loc('storm'),weather===3?1:0);gl.uniform1f(loc('flash'),weather===3?boltLight:0);
  gl.uniform1f(loc('occupancy'),menu?0:peopleCount/crowd());

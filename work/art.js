@@ -119,7 +119,7 @@ function makeTravellers(){
 function drawTraveller(id,x,z,angle,progress,waiting){
  const {body,head,leg,arm,scale,bag,kid}=people[id%people.length];
  const swing=waiting?0:sin(progress*PI*7)*.53;
- const base=.899+scale*abs(swing)*.096;
+ const base=funHeight(x)+.899+scale*abs(swing)*.096;
  const wave=waiting&&kid&&!gentleMotion?clamp(.65+1.6*sin(time*1.63+id)):0;
  const look=waiting&&!gentleMotion?.27*sin(time*1.12+id*3):0;
  draw(body,x,base,z,angle);

@@ -14,7 +14,9 @@ const consoles=[
  ['Ghost Train','633788','281e49','a3ffdb','tgv'],
  ['Dragon Coaster','c82d36','651d31','ffbf28','express'],
  ['Puffing Billy','1a5847','12322a','dfac5e','steam'],
- ['Madaraka Express','455567','212e3e','ff712d','tgv']
+ ['Madaraka Express','455567','212e3e','ff712d','tgv'],
+ ['Eurostar · e320','374e77','152849','ffd332','tgv'],
+ ['Montenvers','ac382b','502e24','f8ca77','sj']
 ];
 function initDriver(){
  cabProgram=program(`
@@ -169,7 +171,7 @@ function makeDriver(){
     rod(accent,[s*(a+.089),.674,.071],[s*(b+.068),-.344,.071],.009)
    }
   }
-  if(route===0||steam)box(trim,route===0?-.374:-.452,-.061,-.06,.049,1.801,.041);
+  if(route===0||steam||route===15)box(trim,route===0?-.374:-.452,-.061,-.06,.049,1.801,.041);
   if(route===2||route===3||route===6)panel(trim,0,.792,.027,1.031,.076,.059,.032);
   // Permanent cab furniture is outside the touch plane.
   function pipe(c,pts,r){
@@ -187,8 +189,8 @@ function makeDriver(){
    for(let j=0;j<=60;j++)points.push([x+.01*sin(j*PI*.52),-.33-j*.004,.148+.011*cos(j*PI*.52)]);
    pipe('151e24',points,.0056)
   }
-  if(route===0||route===4)handset(-1,route===0?'ecba39':'283237');
-  if(route===1){
+  if(route===0||route===4||route===15)handset(-1,route===0?'ecba39':'283237');
+  if(route===1||route===14){
    for(const s of [-1,1]){
     panel('1a2e48',s*.811,.293,.074,.072,.414,.056,.021);
     for(let j=0;j<7;j++)box('0d1726',s*.811,.413-j*.044,.08,.04,.019,.016)
@@ -335,7 +337,7 @@ function fitConsole(){
    const ring=Array.from({length:25},(_,i)=>[X+R*cos(i*PI/12),Y+R*sin(i*PI/12),0]);
    tube('b44a30',ring,u*.195);disk(brass,X,Y,u*.17,u*.31,u*.42,8)
   }
-  if(route===1){
+  if(route===1||route===14){
    // TVM-style chevrons show a clear line.
    const X=compact?meter.x:controls.horn.x, Y=top-.39*u;
    plate(rubber,X,Y,-.83*u,12.67*u,2.51*u,.73*u,.39*u);
@@ -370,7 +372,7 @@ function fitConsole(){
  }
  desk.console=mesh(()=>{
   // The sloping bonnet joins the window pillars, with a different profile for each train.
-  const lip=[1.49,1.96,1.68,1.9,1.7,1.22,1.8,1.56,1.18,1.24,1.54,1.12,1.18,1.84][route];
+  const lip=[1.49,1.96,1.68,1.9,1.7,1.22,1.8,1.56,1.18,1.24,1.54,1.12,1.18,1.84,1.87,1.4][route];
   const radiused=(rise)=>Array.from({length:29},(_,i)=>{const a=i/25-.06;return [a,rise*(2*a-1)**2]});
   const points=[
    [[-.06,.72],[.111,.72],[.136,0],[.86,0],[.89,.72],[1.06,.72]],
@@ -381,7 +383,7 @@ function fitConsole(){
    [[-.06,0],[.33,0],[.35,.76],[.764,.76],[.789,0],[1.06,0]],
    radiused(1.16),radiused(-.96),
    [[-.06,.54],[.117,.54],[.145,0],[.82,0],[.91,.73],[1.06,.73]]
-  ][route]||radiused(route===10?1.9:-.64);
+  ][route]||radiused(route===10||route===14?1.9:-.64);
   const edge=(height,z)=>points.map(([x,raise])=>[x*W,top+(raise-height)*unit,z*unit]);
   let last=edge(-.14,-3.18);
   for(const [h,z,c] of [[.13,-2.86,rubber],[lip-.18,-1.92,base],[lip,-1.54,steam?alloy:accent],[lip+.25,-1.43,trim],[r.height/unit+2,-1.23,trim]]){
@@ -400,7 +402,7 @@ function fitConsole(){
   }else{
    for(let j=0;j<2;j++){
     if(!j&&[1,4,5].includes(route))continue;
-    const x=(j?.795:.295)*W,n=[20,23,29,16,12,16,10,12,12,16,14,12,18][route];
+    const x=(j?.795:.295)*W,n=[20,23,29,16,12,16,10,12,12,16,14,12,18,16,24,12][route];
     for(let i=0;i<n;i++)box(rubber,x+(i-(n-1)*.5)*unit*.715,top-.84*unit,-2.13*unit,.411*unit,.627*unit,.37*unit)
    }
   }

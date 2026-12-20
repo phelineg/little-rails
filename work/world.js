@@ -13,7 +13,7 @@ const swedish=()=>routes[route].code==='SE';
 const classicStops=[0,2200,4580];
 let stops=classicStops;
 const lastStop=()=>stops.length-1, crowd=()=>route===5?18:6;
-const enclosedAt=x=>route===5?x>=150:route<5&&x>1420&&x<1680;
+const enclosedAt=x=>route===14?x>channel[0]&&x<channel[1]:route===5?x>=150:route<5&&x>1420&&x<1680;
 function legProgress(){
  const leg=max(0,stop-1);
  return (leg+clamp((pos-stops[leg])/(stops[leg+1]-stops[leg])))/lastStop()
@@ -23,6 +23,7 @@ const iron='354759',slate='415570',ivory='fff1cc',ink='19314f',red='d84a39',pine
 const ground=()=>weather===2?'eaf6ff':'779e52', snow=c=>weather===2?'f5fbff':c;
 const longBends=[[1980,2350,12],[2720,3420,-41],[3440,4190,46],[4200,4990,-38],[5530,6250,36]];
 function bend(x){
+ if(route>=14)return frenchBend(x);
  if(route>=12)return wildBend(x);
  if(route>=9)return funBend(x);
  if(route>=5){
@@ -50,6 +51,7 @@ function labels(){
  if(route<5)printSign(i+3,routes[route].title[i],'#253a49','','bold 104px Arial')
  });
  if(route===4){printSign(6,'KOLMÅRDEN','#fffde4','#1d7147','900 92px Segoe UI');printSign(7,'ZOO  •  KOLMÅRDEN','#ffdb62','#10292e','bold 83px Segoe UI')}
+ if(route>=14)frenchLabels();
  if(route===13){
   printSign(6,'KENYA RAILWAYS','#9b271c','#f3f1e7','bold 103px Arial');
   printSign(7,'MADARAKA','#fff8e4','#75271b','bold 105px Arial');
@@ -361,7 +363,7 @@ function build(){
  const key=route+'-'+weather;
  if(builtScene===key)return;
  clean();labels();seed=375;rollingStock();
- if(route>=9){makeDriver();if(route>=12)buildWild();else buildFun();builtScene=key;return}
+ if(route>=9){makeDriver();if(route>=14)buildFrance();else if(route>=12)buildWild();else buildFun();builtScene=key;return}
  buildRailway();buildDiscoveries();makeDriver();
  if(route>=5){buildExcursion();builtScene=key;return}
  platform=mesh(boarding);platformSigns=stops.map((_,i)=>mesh(()=>approachSigns(i)));
@@ -392,6 +394,7 @@ function trimSections(mid){
  }
 }
 function world(pos,time,menu){
+ if(route>=14)return frenchWorld();
  if(route>=12)return wildWorld();
  if(route>=9)return funWorld();
  let mid=Math.round(pos/20)*20;

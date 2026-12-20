@@ -25,8 +25,19 @@ lines = [
  ('en-US', ['Dragon Gate.', 'Star Pier.', 'All aboard the Dragon Coaster! Hold on tight, here we go!', 'Next stop, Star Pier.']),
  ('en-AU', ['Belgrave.', 'Menzies Creek.', 'Lakeside.', 'All aboard Puffing Billy! Look out for the tall trees and the timber bridge!', 'Next stop, Menzies Creek.', 'Next stop, Lakeside.']),
  ('sw-KE', ['Nairobi.', 'Voi.', 'Mombasa.', 'Karibuni kwenye treni ya Madaraka Express kuelekea Mombasa!', 'Kituo kinachofuata ni Voi.', 'Kituo kinachofuata ni Mombasa.']),
+ ('fr-FR', ['Paris, gare du Nord.', 'Londres, Saint Pancras.', 'Bienvenue à bord de l’Eurostar pour Londres. Nous allons passer sous la Manche !', 'Prochain arrêt, Londres, Saint Pancras.']),
+ ('fr-FR', ['Montenvers, Mer de Glace.', 'Chamonix, Mont-Blanc.', 'Bienvenue à bord du petit train rouge ! Nous descendons à Chamonix.', 'Nous arrivons à Chamonix. Merci et à bientôt !']),
 ]
+
+# Reuse the published recordings even on a checkout without a local clip cache.
+previous = root/'voices.js'
+cache = {}
+if previous.exists():
+    rows = json.loads(previous.read_text(encoding='utf8').split('=',1)[1].strip().rstrip(';'))
+    cache = {(r['lang'], text): data for r in rows for text, data in r['clips']}
 def record(lang, text):
+    if (lang,text) in cache:
+        return [text,cache[lang,text]]
     name = hashlib.sha256((lang+text).encode()).hexdigest()[:16]
     path = recordings/(name+'.mp3')
     if not path.exists():

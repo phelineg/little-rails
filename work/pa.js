@@ -1,5 +1,5 @@
 // Station, welcome, and next-stop calls use the same stop index as the cab display.
-function approachDistance(){return route===5?153:route===7||route>=9&&route<=12?122:285}
+function approachDistance(){return route===15?100:route===5?153:route===7||route>=9&&route<=12?122:285}
 let calledStop=-1, liveCall=null;
 function callIndex(){
  if(phase!=='travel')return stop;

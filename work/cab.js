@@ -15,7 +15,7 @@ function setDial(double){
  const top=targetSpeed(),style=consoles[route][4];
  const dash=$('dash');
  dash.dataset.style=style;
- $('trainNumber').textContent=['X 2000','TGV','N700S','ETR 1000','ER1','C30','X3','MONO','482','No. 1','BOO','DRAGON','3A','SGR'][route];
+ $('trainNumber').textContent=['X 2000','TGV','N700S','ETR 1000','ER1','C30','X3','MONO','482','No. 1','BOO','DRAGON','3A','SGR','e320','MONT'][route];
  const steam=route===8||route===12,air=route===6,rail=route===0,tgv=route===1;
  const ink=steam?'#292323':'#eef7fa';
  const point=(x,y,r,degrees)=>[x+r*sin(degrees*PI/180),y-r*cos(degrees*PI/180)];
@@ -26,8 +26,8 @@ function setDial(double){
  const turn=a=>'transform="rotate('+a+' 110 110)"';
  const screen=$('clock');
  let out='';
- const sweep=[260,268,0,278,254,232,272,216,252,242,265,231,252,268][route];
- const led=['#adbfc9','#85efb7','#ffe85f','#f3d16b','#55d7fa','#72e6fd','#ffce21','#74ffd0','#b03620','#fff3b0','#9cffda','#ffdd75','#bf4931','#ffbc65'][route];
+ const sweep=[260,268,0,278,254,232,272,216,252,242,265,231,252,268,277,242][route];
+ const led=['#adbfc9','#85efb7','#ffe85f','#f3d16b','#55d7fa','#72e6fd','#ffce21','#74ffd0','#b03620','#fff3b0','#9cffda','#ffdd75','#bf4931','#ffbc65','#ffdb43','#fcebd3'][route];
  if(route===2){
   // Shinkansen: a linear ATC speed indication and large yellow numerals.
   out+=textAt('ATC',28,25,15,'#99f7b7')+textAt('N700S',176,25,15,'#afc6db','font-style="italic"');
@@ -105,7 +105,7 @@ function moveDial(top,setting){
 }
 function instruments(){
  let top=targetSpeed(),setting=target||queued;
- $('remain').textContent=phase==='travel'?Math.ceil(max(0,(stops[stop]-pos))/10)*10+' m':'';
+ $('remain').textContent=route===15?'▲ '+Math.round(1035+878*alpineHeight(pos)/alpineHeight(0))+' m':phase==='travel'?Math.ceil(max(0,(stops[stop]-pos))/10)*10+' m':'';
  $('limitSign').textContent=speedLimit;
  const boosted=boostFactor>1;
  if(dialScale!==(boosted?2:1))setDial(boosted);
@@ -146,16 +146,18 @@ function runRail(dt){
  const remaining=stops[stop]-pos,old=pos,from=pos-stops[stop-1],top=targetSpeed();
  let maxV=route>=5&&route!==6?top:remaining<170?80:from<125?80:top;
  if(route<5&&stop===1&&pos>1380&&pos<1690)maxV=140;
+ if(route===14&&pos>=channel[0]&&pos<channel[1])maxV=160;
  speedLimit=maxV;
  // Preview slower sections far enough ahead to keep deceleration gentle.
  let cap=maxV/3.6;
  const restrict=(dist,to)=>sqrt((to/3.6)**2+2*.93*max(0,dist));
  if(route<5&&stop===1&&pos<1380)cap=min(cap,restrict(1380-pos,140));
  cap=min(cap,sqrt(max(0,2*.979*remaining)));
+ if(route===14&&pos<channel[0])cap=min(cap,restrict(channel[0]-pos,160));
  if(route===11)cap=min(cap,Math.sqrt(max(0,(top/3.6)**2-14*funHeight(pos))));
  effective=min(cap,target/3.6);
  let v=speed/3.6;
- let tractive=([1.13,1.24,1.3,1.27,1.42,1.58,1.46,1.33,.89,1.52,1.43,3.54,.99,1.24][route])/(1+.00022*v*v);
+ let tractive=([1.13,1.24,1.3,1.27,1.42,1.58,1.46,1.33,.89,1.52,1.43,3.54,.99,1.24,1.38,1.05][route])/(1+.00022*v*v);
  let desired=clamp((effective-v)*1.45,-1.34,tractive);
  if(cap<=v+.4&&remaining<max(2,v*v/.979*.54)&&target>0)desired=-v*v/max(remaining*2,.01);
  acceleration+=clamp(desired-acceleration,-dt*1.65,dt*1.3);
@@ -172,7 +174,7 @@ function runRail(dt){
  }
  if(old<stops[stop]-approachDistance()&&pos>=stops[stop]-approachDistance()){
   if(liveCall?.index===stops.length+stop)calledStop=stop;
-  else chime([[660,493],[660,493],[784,880,1175,988,784],[523,659,784,1047],[659,880,659],[988,740],[784,988,1175],[1047,1319,1568],[523,392],[784,988,1175],[659,784,622,659],[523,659,784,1047],[659,880,659,523],[523,659,784]][route])
+  else chime([[660,493],[660,493],[784,880,1175,988,784],[523,659,784,1047],[659,880,659],[988,740],[784,988,1175],[1047,1319,1568],[523,392],[784,988,1175],[659,784,622,659],[523,659,784,1047],[659,880,659,523],[523,659,784],[523,659,784,1047],[1047,880,659]][route])
  }
  if(stops[stop]-pos<.19){
  pos=stops[stop];speed=target=queued=acceleration=0;braking=false;
